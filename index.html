@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Movie Recommender System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            margin-top: 30px;
+            color: #f5c518;
+        }
+
+        form {
+            margin-top: 20px;
+        }
+
+        input[list], button {
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: none;
+            width: 300px;
+        }
+
+        button {
+            background-color: #f5c518;
+            color: #121212;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #e0b814;
+        }
+
+        .movie-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 40px;
+            padding: 20px;
+        }
+
+        .movie-card {
+            background: #1e1e1e;
+            padding: 10px;
+            border-radius: 10px;
+            width: 180px;
+            transition: transform 0.2s;
+        }
+
+        .movie-card:hover {
+            transform: scale(1.05);
+        }
+
+        img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        p {
+            margin-top: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎬 Movie Recommender System</h1>
+
+    <form method="POST">
+        <!-- Input field now retains the selected movie -->
+        <input 
+            list="movie_list" 
+            name="movie_name" 
+            placeholder="Type or select a movie..." 
+            value="{{ selected_movie }}" 
+            autofocus 
+            required
+        >
+        <datalist id="movie_list">
+            {% for movie in movie_list %}
+            <option value="{{ movie }}">
+            {% endfor %}
+        </datalist>
+        <br>
+        <button type="submit">Show Recommendations</button>
+    </form>
+
+    {% if recommendations %}
+    <div class="movie-container">
+        {% for name, poster in zipped %}
+        <div class="movie-card">
+            <img src="{{ poster }}" alt="Poster" onerror="this.src='https://via.placeholder.com/500x750?text=No+Image';">
+            <p>{{ name }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</body>
+</html>
